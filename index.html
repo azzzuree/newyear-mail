@@ -18,7 +18,9 @@ dialog::backdrop{background:#000a}
 input,dialog button{font:inherit;padding:8px 14px;border-radius:8px;border:2px solid var(--ink)}
 input{width:100%;margin-bottom:10px}
 dialog button{background:var(--gold);cursor:pointer;margin:4px}
-#note{white-space:pre-wrap;text-align:left}
+#note{white-space:pre-wrap;text-align:left}.box{background:url("mailbox.png") center/contain no-repeat;border:0;color:#fff8e7}
+.box{animation:bob 2s ease-in-out infinite alternate}
+@keyframes bob{to{translate:0 -10px}}
 </style>
 </head>
 <body>
