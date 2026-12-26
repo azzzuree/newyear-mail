@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Year mailbox</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#22305e;--paper:#fff8e7;--red:#d8324a;--gold:#ffd166;--ink:#22305e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--sky);color:var(--paper);font-family:'Baloo 2',cursive;text-align:center;padding:40px 16px}
+h1{font-size:2.4rem;margin:0}
+#boxes{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin-top:40px}
+.box{width:140px;height:120px;border:0;border-radius:70px 70px 10px 10px;background:var(--red);color:var(--paper);font:800 1.3rem 'Baloo 2',cursive;cursor:pointer;border-bottom:10px solid #9d1f33}
+.box:hover{transform:rotate(-3deg)}
+dialog{border:0;border-radius:12px;background:var(--paper);color:var(--ink);width:min(420px,92vw);padding:28px;font-family:inherit}
+dialog::backdrop{background:#000a}
+input,dialog button{font:inherit;padding:8px 14px;border-radius:8px;border:2px solid var(--ink)}
+input{width:100%;margin-bottom:10px}
+dialog button{background:var(--gold);cursor:pointer;margin:4px}
+#note{white-space:pre-wrap;text-align:left}
+</style>
+</head>
+<body>
+<h1>You’ve got New Year mail</h1>
+<p>Find your mailbox and enter your secret code.</p>
+<div id="boxes"></div>
+
+<dialog id="d">
+  <h2 id="who"></h2>
+  <form id="f">
+    <p id="hint"></p>
+    <input id="code" aria-label="Secret code" autocomplete="off">
+    <button>Open letter</button>
+  </form>
+  <p id="note" aria-live="polite"></p>
+  <button id="close" type="button">Close</button>
+</dialog>
+
+<script>
+// EDIT THIS PART: one block per friend
+const friends = [
+  { name: "tôm", hint: "hairstyle we used to do together?", code: "braid",
+    note: "Happy New Year!\n\nWrite your letter here." },
+  { name: "Friend 2", hint: "Our favourite snack?", code: "boba",
+    note: "Happy New Year!\n\nWrite your letter here." }
+];
+
+const $ = id => document.getElementById(id);
+let current;
+friends.forEach(p => {
+  const b = document.createElement("button");
+  b.className = "box";
+  b.textContent = p.name;
+  b.onclick = () => {
+    current = p;
+    $("who").textContent = "For " + p.name;
+    $("hint").textContent = p.hint;
+    $("code").value = "";
+    $("note").textContent = "";
+    $("f").hidden = false;
+    $("d").showModal();
+  };
+  $("boxes").append(b);
+});
+$("f").onsubmit = e => {
+  e.preventDefault();
+  const ok = $("code").value.trim().toLowerCase() === current.code.toLowerCase();
+  $("f").hidden = ok;
+  $("note").textContent = ok ? current.note : "Not quite. Try again!";
+};
+$("close").onclick = () => $("d").close();
+</script>
+</body>
+</html>
