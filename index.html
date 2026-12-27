@@ -182,6 +182,7 @@ $("f").onsubmit = e => {
   const ok = $("code").value.trim().toLowerCase() === current.code.toLowerCase();
   $("f").hidden = ok;
   $("note").textContent = ok ? current.note : "WRONG PASSWORD.";
+    $("note").style.textAlign = ok ? "left" : "center";
 };
 $("close").onclick = () => $("d").close();
 </script>
