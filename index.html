@@ -29,6 +29,8 @@ body{background:#fff;color:#22305e}
   dialog,dialog h2{font-family:'Merriweather',serif}
   body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("background.jpg") center/cover}
 body{background:transparent}
+  #intro{width:min(360px,85vw);padding:12px;text-align:center}
+#intro img{display:block;width:100%;max-height:65vh;object-fit:contain;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -46,7 +48,11 @@ body{background:transparent}
   <p id="note" aria-live="polite"></p>
   <button id="close" type="button">Close</button>
 </dialog>
-
+<dialog id="intro">
+  <img src="popup.png" alt="Happy New Year">
+  <button onclick="this.parentElement.close()">Open the mailboxes</button>
+</dialog>
+<script>document.getElementById("intro").showModal();</script>
 <script>
 // EDIT THIS PART: one block per friend
 const friends = [
