@@ -31,6 +31,7 @@ body{background:#fff;color:#22305e}
 body{background:transparent}
 #intro{width:min(720px,94vw);max-width:94vw;padding:12px;text-align:center}
 #intro img{display:block;width:100%;max-height:75vh;object-fit:contain;margin-bottom:10px}
+#reopen{position:fixed;right:16px;bottom:16px;padding:10px 16px;background:#ffd166;color:#22305e;border:2px solid #22305e;border-radius:24px;font:700 1rem 'Merriweather',serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -48,7 +49,8 @@ body{background:transparent}
   <p id="note" aria-live="polite"></p>
   <button id="close" type="button">Close</button>
 </dialog>
-<dialog id="intro">
+<button id="reopen" onclick="document.getElementById('intro').showModal()">📌 Note</button>
+  <dialog id="intro">
   <img src="popup.png" alt="Happy New Year">
   <button onclick="this.parentElement.close()">Open the mailboxes</button>
 </dialog>
