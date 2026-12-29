@@ -47,6 +47,18 @@ body::before{-webkit-mask-image:linear-gradient(transparent,#000 15%,#000 80%,tr
 <h1>You’ve got New Year mail</h1>
 <p>Find your mailbox and enter your secret code.</p>
 <div id="boxes"></div>
+  
+<dialog id="d">
+  <h2 id="who"></h2>
+  <form id="f">
+    <p id="hint"></p>
+    <input id="code" aria-label="Secret code" autocomplete="off">
+    <button>Open letter</button>
+  </form>
+  <p id="note" aria-live="polite"></p>
+  <button id="close" type="button">Close</button>
+</dialog>
+<button id="reopen" aria-label="Open note" onclick="document.getElementById('intro').showModal()"><img src="noteicon.png" alt=""></button>
 
 <dialog id="intro">
   <img id="slide" src="popup.png" alt="New Year note">
